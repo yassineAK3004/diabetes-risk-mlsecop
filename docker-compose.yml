@@ -1,0 +1,22 @@
+services:
+  diabetes-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      MODEL_VERSION: ${MODEL_VERSION:?Set a numeric version}
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:?Set the registry URI}
+      MLFLOW_TRACKING_TOKEN: ${MLFLOW_TRACKING_TOKEN:-}
+      API_KEY: ${API_KEY:?Set an API key}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - cache:/cache
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  cache:
