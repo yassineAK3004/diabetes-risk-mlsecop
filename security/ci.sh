@@ -7,3 +7,4 @@ else
     zricethezav/gitleaks:v8.24.3 git --redact --no-banner .
 fi
 python -m pip_audit --strict --local
+bash security/dvc.sh
