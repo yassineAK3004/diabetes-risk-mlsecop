@@ -1,0 +1,36 @@
+# Default reviewer and shared CI
+* @yassineAK3004
+/.github/ @yassineAK3004
+/src/release_gate.py @yassineAK3004 @Yasmina-Badi03
+/tests/test_release_gate.py @yassineAK3004 @Yasmina-Badi03
+
+# Data and DVC
+/src/data/ @OurraiAsmae
+/tests/data/ @OurraiAsmae
+/data/ @OurraiAsmae
+/.dvc/ @OurraiAsmae
+/dvc.yaml @OurraiAsmae @Marwamhaya
+/dvc.lock @OurraiAsmae @Marwamhaya
+
+# Models and registry
+/src/models/ @Marwamhaya
+/tests/model/ @Marwamhaya
+/params.yaml @Marwamhaya
+/.github/workflows/ml-pipeline.yml @Marwamhaya @OurraiAsmae
+
+# Serving and deployment
+/api/ @Whosredais
+/tests/api/ @Whosredais
+/frontend/ @Whosredais
+/docker/ @Whosredais
+/docker-compose.yml @Whosredais
+/k8s/ @Whosredais
+/.github/workflows/deploy-*.yml @Whosredais @yassineAK3004
+
+# Monitoring and security
+/k8s/monitoring/ @Yasmina-Badi03 @Whosredais
+/src/monitoring/ @Yasmina-Badi03
+/tests/monitoring/ @Yasmina-Badi03
+/security/ @Yasmina-Badi03
+/.github/workflows/security.yml @Yasmina-Badi03
+/.github/workflows/monitoring.yml @Yasmina-Badi03
