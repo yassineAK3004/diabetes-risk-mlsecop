@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  fetch:
+    cmd: python -m src.data.fetch
+    deps:
+    - path: src/data/fetch.py
+      hash: md5
+      md5: 042cde8196a1219b0566233ddcf349bd
+      size: 1272
+    - path: src/data/schema.py
+      hash: md5
+      md5: c0cabd0eb52bce2cf2173733d8af32a4
+      size: 2242
+    outs:
+    - path: data/raw/cdc_uci891.csv
+      hash: md5
+      md5: 2500563d61be116380f818e68b6a7083
+      size: 11576234
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+    - path: data/raw/cdc_uci891.csv
+      hash: md5
+      md5: 2500563d61be116380f818e68b6a7083
+      size: 11576234
+    - path: src/data/prepare.py
+      hash: md5
+      md5: 738635672e6cb805258c5737ab18c164
+      size: 2517
+    - path: src/data/schema.py
+      hash: md5
+      md5: c0cabd0eb52bce2cf2173733d8af32a4
+      size: 2242
+    outs:
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: f9b593ba025f06915321542aedad9614
+      size: 628
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8785aa7db31ba4b8cebee73c135dac08
+      size: 1157794
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 5076ad020b227b137a158db51681fa86
+      size: 9261032
+    - path: data/processed/validation.csv
+      hash: md5
+      md5: 78575aad333f7174705c0d31f6ac055d
+      size: 1157834
