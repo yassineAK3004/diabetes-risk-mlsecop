@@ -23,6 +23,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: bash scripts/checks.sh
+      - name: Install Trivy from its container without access to the Docker socket
+        run: |
+          set -euo pipefail
+          tool=$(docker create aquasec/trivy:0.69.3)
+          docker cp "$tool:/usr/local/bin/trivy" "$RUNNER_TEMP/trivy"
+          docker rm "$tool"
+          chmod +x "$RUNNER_TEMP/trivy"
+          "$RUNNER_TEMP/trivy" version
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Authenticate to GHCR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

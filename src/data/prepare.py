@@ -46,7 +46,7 @@ def prepare_dataset(input_file: str | Path, output_dir: str | Path) -> dict:
     }
     (directory / "manifest.json").write_text(
         json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
     print(f"Validated 21 features and target; partitions={manifest['counts']}; sha256={manifest['data_hash']}")
     return manifest
