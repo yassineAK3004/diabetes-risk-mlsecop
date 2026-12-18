@@ -115,6 +115,7 @@ def train(folder, identity, client):
                 model,
                 "pipeline",
                 signature=infer_signature(x, model.predict(x)),
+                skops_trusted_types=["sklearn.tree._tree.Tree"] if key == "forest" else [],
                 pip_requirements=mlflow.sklearn.get_default_pip_requirements(),
             )
             uris[key] = f"runs:/{run.info.run_id}/pipeline"

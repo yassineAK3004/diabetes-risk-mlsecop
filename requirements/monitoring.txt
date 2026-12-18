@@ -1,0 +1,2 @@
+evidently==0.7.17
+pip-audit==2.10.0
