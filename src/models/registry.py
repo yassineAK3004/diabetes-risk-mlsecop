@@ -1,4 +1,5 @@
 """Train on processed partitions and promote the exact staged version."""
+from builtins import ExceptionGroup
 
 import hashlib
 import json
