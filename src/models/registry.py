@@ -69,6 +69,11 @@ def choose(results, reference):
     )
 
 
+def alias_versions(client):
+    # SQLite returns integers while the REST API uses strings.
+    return {k: str(v) for k, v in client.get_registered_model(NAME).aliases.items()}
+
+
 def train(folder, identity, client):
     (folder / "model.json").unlink(missing_ok=True)
     data = read(folder, "data")
@@ -117,7 +122,7 @@ def train(folder, identity, client):
     except mlflow.exceptions.MlflowException as exc:
         if exc.error_code != "RESOURCE_ALREADY_EXISTS":
             raise
-    prod = client.get_registered_model(NAME).aliases.get("production")
+    prod = alias_versions(client).get("production")
     reference = results["logistic"]["recall"]
     if prod:
         current = mlflow.pyfunc.load_model(f"models:/{NAME}/{prod}")
@@ -151,7 +156,7 @@ def promote(folder, identity, client):
         raise ValueError(errors)
     stage = read(folder, "staging")
     version = stage["model_version"]
-    aliases = client.get_registered_model(NAME).aliases.copy()
+    aliases = alias_versions(client)
     old = aliases.get("production")
     tags = client.get_model_version(NAME, version).tags
     if (
