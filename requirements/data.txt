@@ -1,0 +1,6 @@
+dvc>=3.50,<4
+ucimlrepo>=0.0.7,<1
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+pytest>=8,<10
