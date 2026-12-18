@@ -128,7 +128,7 @@ def test_load_from_local_registry(monkeypatch, tmp_path):
         model, str(path), signature=infer_signature(frame, model.predict(frame)),
         pip_requirements=mlflow.sklearn.get_default_pip_requirements(),
     )
-    uri = (tmp_path / "registry").as_uri()
+    uri = "sqlite:///" + (tmp_path / "registry.db").as_posix()
     monkeypatch.setenv("MLFLOW_TRACKING_URI", uri)
     monkeypatch.setenv("MLFLOW_REGISTRY_URI", uri)
     client = MlflowClient(tracking_uri=uri, registry_uri=uri)
