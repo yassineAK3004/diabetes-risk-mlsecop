@@ -111,3 +111,31 @@ def test_failure_is_redacted(client, loader, value):
     response = client.post("/predict", json=SAMPLE, headers=AUTH)
     assert response.status_code == 503
     assert "private" not in response.text
+
+
+def test_load_from_local_registry(monkeypatch, tmp_path):
+    """Use a real MLflow signature and a synthetic classifier, independent of training."""
+    import mlflow.sklearn
+    import pandas as pd
+    from mlflow.models import infer_signature
+    from mlflow.tracking import MlflowClient
+    from sklearn.dummy import DummyClassifier
+
+    frame = pd.DataFrame([SAMPLE], dtype=float)
+    model = DummyClassifier(strategy="constant", constant=0).fit(frame, [0])
+    path = tmp_path / "classifier"
+    mlflow.sklearn.save_model(
+        model, str(path), signature=infer_signature(frame, model.predict(frame)),
+        pip_requirements=mlflow.sklearn.get_default_pip_requirements(),
+    )
+    uri = (tmp_path / "registry").as_uri()
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", uri)
+    monkeypatch.setenv("MLFLOW_REGISTRY_URI", uri)
+    client = MlflowClient(tracking_uri=uri, registry_uri=uri)
+    client.create_registered_model("DiabetesRisk")
+    first = client.create_model_version("DiabetesRisk", path.as_uri())
+    monkeypatch.setenv("MODEL_VERSION", str(first.version))
+    with TestClient(create_app()) as api:
+        assert api.get("/ready").status_code == 200
+        result = api.post("/predict", headers=AUTH, json=SAMPLE)
+        assert result.json() == {"prediction": 0, "model_version": str(first.version)}
