@@ -1,0 +1,19 @@
+stages:
+  fetch:
+    cmd: python -m src.data.fetch
+    deps:
+      - src/data/fetch.py
+      - src/data/schema.py
+    outs:
+      - data/raw/cdc_uci891.csv
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+      - src/data/prepare.py
+      - src/data/schema.py
+      - data/raw/cdc_uci891.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/validation.csv
+      - data/processed/test.csv
+      - data/processed/manifest.json
