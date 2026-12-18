@@ -6,9 +6,13 @@ on:
     branches: [main, develop]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,14 +20,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - name: GitFlow and Conventional Commits
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          python src/check_git.py "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF" "$BASE" "$HEAD_SHA"
-      - run: python -m pip install pytest==9.2.0 bandit
-      - run: python -m pytest -q
-      - run: bandit -r src -lll
+        run: python src/check_git.py "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF" "$BASE" "$HEAD_SHA"
+      - run: bash scripts/checks.sh
