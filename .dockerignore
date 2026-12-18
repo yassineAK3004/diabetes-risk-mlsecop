@@ -1,0 +1,9 @@
+**
+!api/
+!api/*.py
+!requirements/
+!requirements/api.txt
+!requirements/monitoring.txt
+!src/
+!src/monitoring/
+!src/monitoring/drift.py

@@ -28,3 +28,8 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python src/check_git.py "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF" "$BASE" "$HEAD_SHA"
       - run: bash scripts/checks.sh
+      - name: Build the API and verify the isolated monitoring image
+        run: |
+          docker build -t diabetes-api:ci -f docker/Dockerfile .
+          docker build -t diabetes-monitoring:ci -f k8s/monitoring/Dockerfile .
+          docker run --rm --network none --read-only --tmpfs /tmp diabetes-monitoring:ci

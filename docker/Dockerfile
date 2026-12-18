@@ -1,6 +1,7 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/cache
 WORKDIR /srv
+RUN apt-get -o APT::Update::Error-Mode=any update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
 COPY requirements/api.txt requirements/api.txt
 RUN python -m pip install --no-cache-dir -r requirements/api.txt \
     && python -m pip check \
