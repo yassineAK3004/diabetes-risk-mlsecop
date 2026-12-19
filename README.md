@@ -33,4 +33,6 @@ Le [contrôle de livraison](src/release_gate.py) vérifie la cohérence des rapp
 
 ## Travail en équipe
 
-[Guide de contribution](CONTRIBUTING.md) · [Contrats entre composants](docs/contracts.md) · [Suivi des tâches](https://github.com/yassineAK3004/diabetes-risk-mlsecop/issues) · [Consignes initiales de travail avec Codex](docs/prompts.md)
+[Guide de contribution](CONTRIBUTING.md) · [Contrats entre composants](docs/contracts.md) · [Suivi des tâches](https://github.com/yassineAK3004/diabetes-risk-mlsecop/issues)
+
+L’équipe a utilisé Codex pour l’aider à développer et à documenter le projet.
