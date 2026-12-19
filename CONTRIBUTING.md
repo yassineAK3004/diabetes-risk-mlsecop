@@ -1,7 +1,6 @@
-# Travailler a cinq
+# Contribuer au projet
 
-Chaque membre utilise son propre compte et son identite Git. Creer une issue
-avant de choisir le numero de branche. Exemple avec l'issue 12 :
+Utiliser son propre compte GitHub et son identité Git. Créer une issue avant de nommer la branche. Pour l’issue 12, par exemple, adapter les chemins aux fichiers modifiés.
 
     git fetch origin
     git switch -c feature/12-data-validation origin/develop
@@ -9,16 +8,12 @@ avant de choisir le numero de branche. Exemple avec l'issue 12 :
     git commit -m "feat(data): validate CDC indicators"
     git push -u origin HEAD
 
-Ouvrir une PR vers develop avec Closes #12 et les resultats des tests.
-Proposer une revue si n�cessaire. Utiliser une fusion avec commit de merge.
-Les branches feature et bugfix partent de develop.
-release/X.Y.Z part de develop, hotfix/X.Y.Z de main. Fusionner ces branches
-vers main, poser le tag vX.Y.Z puis reintegrer la branche dans develop.
-CI obligatoire sur les deux branches. Revue requise sur main, facultative sur develop.
+Ouvrir une demande de fusion vers `develop` avec la mention `Closes #12` et les résultats des tests. Consulter les [responsables des composants](.github/CODEOWNERS) pour la revue.
 
-## Lots et revues
+## Branches et revues
 
-Voir les [cinq propositions d'issues](docs/prompts.md) et [.github/CODEOWNERS](.github/CODEOWNERS).
+- Créer les branches `feature/*` et `bugfix/*` depuis `develop`.
+- Préparer `release/X.Y.Z` depuis `develop` et `hotfix/X.Y.Z` depuis `main`.
+- Après validation et fusion dans `main`, étiqueter la version validée avec `vX.Y.Z` et reporter les changements dans `develop`.
 
-Le relecteur peut documenter sa verification dans la PR. Reserver Co-authored-by
-aux contributions communes effectives. Ne jamais partager de jetons.
+La CI est obligatoire sur les deux branches. Une revue est requise sur `main` et facultative sur `develop`. Réserver `Co-authored-by` aux contributions communes effectives. Ne jamais partager de jetons.
